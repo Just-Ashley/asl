@@ -263,32 +263,6 @@ state("SuperliminalGOG", "2022")
 
 startup
 {
-    settings.Add("aa", false, "Split on Achievements");
-    settings.SetToolTip("aa", "Only works on the steam 2021 and all 2022+ versions, please turn off all other settings aside from start and split");
-    settings.Add("aaone", false, "Split on first achievement", "aa");
-    settings.Add("aatwo", false, "Split on second achievement", "aa");
-    settings.Add("aathree", false, "Split on third achievement", "aa");
-    settings.Add("aafour", false, "Split on fourth achievement", "aa");
-    settings.Add("aafive", false, "Split on fifth achievement", "aa");
-    settings.Add("aasix", false, "Split on sixth achievement", "aa");
-    settings.Add("aaseven", false, "Split on seventh achievement", "aa");
-    settings.Add("aaeight", false, "Split on eighth achievement", "aa");
-    settings.Add("aanine", false, "Split on ninth achievement", "aa");
-    settings.Add("aaten", false, "Split on tenth achievement", "aa");
-    settings.Add("aaeleven", false, "Split on eleventh achievement", "aa");
-    settings.Add("aatwelve", false, "Split on twelfth achievement", "aa");
-    settings.Add("aathirteen", false, "Split on thirteenth achievement", "aa");
-    settings.Add("aafourteen", false, "Split on fourteenth achievement", "aa");
-    settings.Add("aafifteen", false, "Split on fifteenth achievement", "aa");
-    settings.Add("aasixteen", false, "Split on sixteenth achievement", "aa");
-    settings.Add("aaseventeen", false, "Split on seventeenth achievement", "aa");
-    settings.Add("aaeighteen", false, "Split on eighteenth achievement", "aa");
-    settings.Add("aanineteen", false, "Split on nineteenth achievement", "aa");
-    settings.Add("aatwenty", false, "Split on twentieth achievement", "aa");
-    settings.Add("aatwentyone", false, "Split on twenty first achievement", "aa");
-    settings.Add("aatwentytwo", false, "Split on penultimate achievement", "aa");
-    settings.Add("aatwentythree", false, "Split on last achievement", "aa");
-
     settings.Add("il", false, "Individual Level");
     settings.SetToolTip("il", "Only works with game version 2021 and beyond");
 
@@ -309,6 +283,14 @@ startup
     settings.Add("split_on_SodaType", false, "Split on getting each of the 7 soda types", "split_on_collectibles");
     settings.Add("split_on_ActualEggs", false, "Split on collecting literal Easter eggs", "split_on_collectibles");
     settings.SetToolTip("split_on_collectibles", "Only works in game ver 2021 and beyond");
+
+    settings.Add("aa", false, "Split on achievements");
+    settings.SetToolTip("aa", "Only works on the Steam 2021 and all 2022+ versions");
+    settings.Add("aa21", true, "Split on getting 21st achievement", "aa");
+    settings.Add("aa22", true, "Split on getting 22nd achievement", "aa");
+    settings.Add("aa23", true, "Split on getting 23rd achievement", "aa");
+    settings.Add("aa_skip_level", true, "Do not split on level change", "aa");
+    settings.Add("aa_skip_final", true, "Do not split on final alarm clock", "aa");
 
     if (timer.CurrentTimingMethod == TimingMethod.RealTime)
     {
@@ -559,6 +541,7 @@ split
     bool finalAlarmClicked = false;
     bool checkpointUpdated = false;
     bool collectibleUpdated = false;
+    bool achievementUpdated = false;
 
     if (version == "2019")
     {
@@ -586,7 +569,7 @@ split
         finalAlarmClicked = current.level == 47 && current.alarm && !old.alarm;
     }
 
-    else if (vars.since2021 && !settings["aa"])
+    else if (vars.since2021)
     {
         if (current.scene != null)
         {
@@ -618,78 +601,6 @@ split
         }
     }
 
-    else if (settings["aa"])
-    {
-        if (settings["aaone"] && current.achv_count == 1 && old.achv_count == 0)
-            return true;
-
-        if (settings["aatwo"] && current.achv_count == 2 && old.achv_count == 1)
-            return true;
-
-        if (settings["aathree"] && current.achv_count == 3 && old.achv_count == 2)
-            return true;
-
-        if (settings["aafour"] && current.achv_count == 4 && old.achv_count == 3)
-            return true;
-
-        if (settings["aafive"] && current.achv_count == 5 && old.achv_count == 4)
-            return true;
-
-        if (settings["aasix"] && current.achv_count == 6 && old.achv_count == 5)
-            return true;
-
-        if (settings["aaseven"] && current.achv_count == 7 && old.achv_count == 6)
-            return true;
-
-        if (settings["aaeight"] && current.achv_count == 8 && old.achv_count == 7)
-            return true;
-
-        if (settings["aanine"] && current.achv_count == 9 && old.achv_count == 8)
-            return true;
-
-        if (settings["aaten"] && current.achv_count == 10 && old.achv_count == 9)
-            return true;
-
-        if (settings["aaeleven"] && current.achv_count == 11 && old.achv_count == 10)
-            return true;
-
-        if (settings["aatwelve"] && current.achv_count == 12 && old.achv_count == 11)
-            return true;
-
-        if (settings["aathirteen"] && current.achv_count == 13 && old.achv_count == 12)
-            return true;
-
-        if (settings["aafourteen"] && current.achv_count == 14 && old.achv_count == 13)
-            return true;
-
-        if (settings["aafifteen"] && current.achv_count == 15 && old.achv_count == 14)
-            return true;
-
-        if (settings["aasixteen"] && current.achv_count == 16 && old.achv_count == 15)
-            return true;
-
-        if (settings["aaseventeen"] && current.achv_count == 17 && old.achv_count == 16)
-            return true;
-
-        if (settings["aaeighteen"] && current.achv_count == 18 && old.achv_count == 17)
-            return true;
-
-        if (settings["aanineteen"] && current.achv_count == 19 && old.achv_count == 18)
-            return true;
-
-        if (settings["aatwenty"] && current.achv_count == 20 && old.achv_count == 19)
-            return true;
-
-        if (settings["aatwentyone"] && current.achv_count == 21 && old.achv_count == 20)
-            return true;
-
-        if (settings["aatwentytwo"] && current.achv_count == 22 && old.achv_count == 21)
-            return true;
-
-        if (settings["aatwentythree"] && current.achv_count == 23 && old.achv_count == 22)
-            return true;
-    }
-
     // checkpoints not supported with v2020.7.6 for now
     if (version != "2020Jul" && vars.splitOnCp)
         checkpointUpdated = current.checkpointNamePtr != 0
@@ -698,5 +609,20 @@ split
             && (settings["split_ParkingLot"] || !vars.cpName.Equals("_ParkingLot"))
             && (settings["split_WalkThroughShadow"] || !vars.cpName.Equals("_WalkThroughShadow"));
 
-    return enteredNextLevel || finalAlarmClicked || checkpointUpdated || collectibleUpdated;
+    // split on achievement if enabled
+    if (settings["aa"])
+    {
+        if (old.achv_count != current.achv_count) {
+            achievementUpdated =
+                (settings["aa21"] && current.achv_count == 21) ||
+                (settings["aa22"] && current.achv_count == 22) ||
+                (settings["aa23"] && current.achv_count == 23);
+        }
+        
+        // by default, don't split on level change & final alarm clock
+        if (settings["aa_skip_level"]) enteredNextLevel = false;
+        if (settings["aa_skip_final"]) finalAlarmClicked = false;
+    }
+
+    return enteredNextLevel || finalAlarmClicked || checkpointUpdated || collectibleUpdated || achievementUpdated;
 }
